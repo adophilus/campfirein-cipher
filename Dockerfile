@@ -80,5 +80,6 @@ EXPOSE $MCP_PORT
 
 # API server mode: REST APIs on single port
 # CMD ["sh", "-c", "node dist/src/app/index.cjs --mode api --port $PORT --host 0.0.0.0 --agent $CONFIG_FILE"]
-CMD ["sh", "-c", "node dist/src/app/index.cjs --mode mcp --mcp-transport-type sse --mcp-port $MCP_PORT --host 0.0.0.0 --port $PORT --agent $CONFIG_FILE"]
+CMD ["sh", "-c", "node dist/src/app/index.cjs --mode mcp --mcp-transport-type sse --agent $CONFIG_FILE"]
+# CMD ["sh", "-c", "node dist/src/app/index.cjs --mode mcp --mcp-transport-type sse --mcp-port $MCP_PORT --host 0.0.0.0 --port $PORT --agent $CONFIG_FILE"]
 
