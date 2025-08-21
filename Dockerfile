@@ -62,6 +62,7 @@ RUN echo "# Docker environment - variables passed via docker run" > .env
 # Environment variables
 ENV NODE_ENV=production \
     PORT=3000 \
+    MCP_PORT=4000 \
     CONFIG_FILE=/app/memAgent/cipher.yml
 
 # Switch to non-root user
@@ -70,11 +71,14 @@ USER cipher
 # Health check
 HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
   CMD node -e "const http = require('http'); const req = http.request({host:'localhost',port:process.env.PORT||3000,path:'/health'}, (res) => process.exit(res.statusCode === 200 ? 0 : 1)); req.on('error', () => process.exit(1)); req.end();"
+# HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
+#   CMD node -e "const http = require('http'); const req = http.request({host:'localhost',port:process.env.MCP_PORT||4000,path:'/health'}, (res) => process.exit(res.statusCode === 200 ? 0 : 1)); req.on('error', () => process.exit(1)); req.end();"
 
 # Single port for deployment platform
 EXPOSE $PORT
+EXPOSE $MCP_PORT
 
 # API server mode: REST APIs on single port
 # CMD ["sh", "-c", "node dist/src/app/index.cjs --mode api --port $PORT --host 0.0.0.0 --agent $CONFIG_FILE"]
-CMD ["sh", "-c", "node dist/src/app/index.cjs --mode mcp --mcp-transport-type sse --mcp-port 4000 --port $PORT --host 0.0.0.0 --agent $CONFIG_FILE"]
+CMD ["sh", "-c", "node dist/src/app/index.cjs --mode mcp --mcp-transport-type sse --mcp-port $MCP_PORT --host 0.0.0.0 --port $PORT --agent $CONFIG_FILE"]
 
